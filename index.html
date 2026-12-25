@@ -52,8 +52,8 @@ addEventListener("resize",fit);fit();
 let ca,sa;let cp=Math.cos(.22),sp=Math.sin(.22);
 const rot=(x,y,z)=>{const x1=x*ca-z*sa,z1=x*sa+z*ca;return[x1,y*cp-z1*sp,y*sp+z1*cp]};
 function plot(x,y,z,ch,col,bias=0){
-  const[a,b,c]=rot(x,y,z),ooz=1/(4.5-c),s=4.5*ooz,ky=Math.min(H/3.3,W*.6/1.75);
-  const cx=W/2+a*ky/.6*s|0,cy=H*.45-b*ky*s|0;
+  const[a,b,c]=rot(x,y,z),ooz=1/(4.5-c),s=4.5*ooz,ky=Math.min(H/4.1,W*.6/1.75);
+  const cx=W/2+a*ky/.6*s|0,cy=H*.50-b*ky*s|0;
   if(cx<0||cy<0||cx>=W||cy>=H)return;
   const i=cy*W+cx;
   if(ooz+bias>zb[i]){zb[i]=ooz+bias;cells[i]=[ch,col];}
@@ -151,8 +151,8 @@ function santaAt(t){
          dir:away||Math.cos(u*1.5)>=0?1:-1};
 }
 function screen(x,y,z){
-  const[a,b,c]=rot(x,y,z),s=4.5/(4.5-c),ky=Math.min(H/3.3,W*.6/1.75);
-  return[(W/2+a*ky/.6*s)*cw,(H*.45-b*ky*s)*lh];
+  const[a,b,c]=rot(x,y,z),s=4.5/(4.5-c),ky=Math.min(H/4.1,W*.6/1.75);
+  return[(W/2+a*ky/.6*s)*cw,(H*.50-b*ky*s)*lh];
 }
 function loop(now){
   requestAnimationFrame(loop);
